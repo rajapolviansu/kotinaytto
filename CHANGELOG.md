@@ -15,7 +15,10 @@ ja versiointi noudattaa [Semanttista versiointia](https://semver.org/lang/fi/).
 - Google-kalenterin yhdistäminen Netlify Functions -backendin kautta: kertakirjautuminen, refresh token säilyy palvelimella ja access token uusitaan automaattisesti, tapahtumat haetaan kaikista valituista kalentereista omin värein ja päivitetään minuutin välein, yhteyden voi katkaista (V1.5, V1.6, V1.7). Rajapinnat suojataan näyttöavaimella. Ilman backendiä näytetään mock-data.
 - Google Tasks -tehtävät näytetään kalenterissa koko päivän tapahtumina eräpäivänään; suoritetut himmennetään ja yliviivataan (V3.1, V3.3, V3.4). Vaatii Google-tilin uudelleenyhdistämisen (uusi scope `tasks.readonly`) ja Google Tasks API:n käyttöönoton.
 
+- Kuopion bensa E95 -hintakortti sivupalkissa: korostaa halvimman aseman ja listaa seuraavat. Hinnat luetaan tiedostosta `public/fuel-prices.json` (käsin ylläpidetty), eikä niitä päivitetä taustalla vaan **Päivitä**-napista. Tiedostossa nyt esimerkkidata (`"sample": true`).
+
 ### Muutettu
+- Asettelu: kalenteri vasemmalla ja sivupalkki oikealla (pystysuunnassa kortit kalenterin alla)
 - Lähdekoodi siirretty TypeScriptiin; lisätty `npm run typecheck` ja tyyppitarkistus CI:hin
 
 ## [1.1.0] - 2026-11-17

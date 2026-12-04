@@ -36,6 +36,10 @@ Rajapinnat: `GET /api/events`, `GET /api/auth/start`, `GET /api/auth/callback` j
 
 **Paikallinen testaus:** kopioi `.env.example` tiedostoksi `.env`, täytä arvot ja aja `npx netlify-cli dev`. Avaa `http://localhost:8888` (ei 5173, koska functionit toimivat vain Netlify-palvelimen kautta).
 
+### Bensakortti (Kuopio, E95)
+
+Sivupalkin kortti näyttää halvimman bensa E95 -aseman ja neljä seuraavaksi halvinta. Hinnat luetaan tiedostosta `public/fuel-prices.json`, jota ylläpidetään käsin (`priceE95` on hinta tuhannesosaeuroina, esim. `1859` = 1,859 €/l). Poista `"sample": true`, kun olet syöttänyt oikeat hinnat, ja päivitä `updatedAt`. Näyttö hakee tiedoston uudelleen vain **Päivitä**-napista. Tiedoston voi myöhemmin korvata oikealla datalähteellä (`src/fuel/useFuelPrices.ts`).
+
 ### Asennus puhelimelle (kokoruutu)
 
 Sivu on asennettava web-sovellus (PWA), joka avautuu ilman selaimen osoitepalkkia. Avaa `https://kotinaytto.netlify.app/#key=<näyttöavain>` puhelimen selaimessa ja valitse Chromessa valikosta (⋮) **Asenna sovellus** (tai **Lisää aloitusnäytölle**), Safarissa jakovalikosta **Lisää koti-valikkoon**. Käynnistä sovellus sen jälkeen aloitusnäytön kuvakkeesta. Jos olet jo asentanut pikakuvakkeen aiemmin, poista se ja asenna uudelleen.

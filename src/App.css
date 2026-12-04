@@ -1,0 +1,36 @@
+
+/* Sivupalkkiasettelu: kalenteri vasemmalla, kortit oikealla; pystysuunnassa kortit kalenterin alla. */
+.app-layout {
+  display: flex;
+  height: 100%;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.app-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2vmin;
+  box-sizing: border-box;
+  width: 30vmin;
+  min-width: 260px;
+  padding: 2vmin 2.5vmin 2vmin 0;
+  overflow-y: auto;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: auto;
+    min-width: 0;
+    padding: 0 2.5vmin 2vmin;
+    overflow-y: visible;
+  }
+}
