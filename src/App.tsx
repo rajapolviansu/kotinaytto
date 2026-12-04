@@ -5,7 +5,6 @@ import { getMonthGrid, getTodayInHelsinki, helsinkiTimeToDate, shiftMonth } from
 import { useToday } from './calendar/useToday'
 import GoogleStatus from './calendar/google/GoogleStatus'
 import { useGoogleCalendar } from './calendar/google/useGoogleCalendar'
-import FuelCard from './fuel/FuelCard'
 import './App.css'
 
 function getCurrentMonth() {
@@ -32,31 +31,24 @@ function App() {
   const mockEvents = useMemo(() => createMockEvents(current), [current])
 
   return (
-    <div className="app-layout">
-      <main className="app-main">
-        <MonthView
-          year={current.year}
-          month={current.month}
-          today={today}
-          events={google.status === 'unavailable' ? mockEvents : google.events}
-          headerExtra={
-            <GoogleStatus
-              status={google.status}
-              stale={google.stale}
-              onSaveKey={google.saveKey}
-              onConnect={google.connect}
-              onDisconnect={google.disconnect}
-            />
-          }
-          onPrevious={() => setCurrent((c) => shiftMonth(c.year, c.month, -1))}
-          onNext={() => setCurrent((c) => shiftMonth(c.year, c.month, 1))}
-          onToday={() => setCurrent(getCurrentMonth())}
+    <MonthView
+      year={current.year}
+      month={current.month}
+      today={today}
+      events={google.status === 'unavailable' ? mockEvents : google.events}
+      headerExtra={
+        <GoogleStatus
+          status={google.status}
+          stale={google.stale}
+          onSaveKey={google.saveKey}
+          onConnect={google.connect}
+          onDisconnect={google.disconnect}
         />
-      </main>
-      <aside className="app-sidebar">
-        <FuelCard />
-      </aside>
-    </div>
+      }
+      onPrevious={() => setCurrent((c) => shiftMonth(c.year, c.month, -1))}
+      onNext={() => setCurrent((c) => shiftMonth(c.year, c.month, 1))}
+      onToday={() => setCurrent(getCurrentMonth())}
+    />
   )
 }
 

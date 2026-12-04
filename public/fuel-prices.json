@@ -1,9 +1,0 @@
-{
-  "updatedAt": "2026-12-04T09:00:00+02:00",
-  "sample": true,
-  "stations": [
-    { "name": "Esimerkkiasema A", "address": "Esimerkkikatu 1", "priceE95": 1859 },
-    { "name": "Esimerkkiasema B", "address": "Esimerkkitie 2", "priceE95": 1879 },
-    { "name": "Esimerkkiasema C", "address": "Esimerkkikuja 3", "priceE95": 1899 }
-  ]
-}
